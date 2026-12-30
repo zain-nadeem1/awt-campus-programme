@@ -614,3 +614,15 @@ textarea {
     animation: none;
   }
 }
+
+.navlinks .nav-auth {
+  background: var(--ink);
+  color: white;
+  border-radius: 100px;
+  padding: 9px 16px;
+  font-weight: 700;
+}
+.navlinks .nav-auth[aria-current="page"] {
+  background: #e3eacb;
+  color: var(--ink);
+}
