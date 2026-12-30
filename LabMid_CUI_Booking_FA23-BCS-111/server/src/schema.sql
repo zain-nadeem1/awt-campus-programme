@@ -23,3 +23,5 @@ CREATE TABLE IF NOT EXISTS campus_reservations (
   "updatedAt" timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS campus_reservations_event ON campus_reservations(event);
+
+ALTER TABLE campus_events ADD COLUMN IF NOT EXISTS "imageKey" text NOT NULL DEFAULT 'auto' CHECK ("imageKey" IN ('auto','campus','workshop','studio','listening'));

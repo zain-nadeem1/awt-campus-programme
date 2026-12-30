@@ -29,7 +29,15 @@ export const series = [
     alt: "A vinyl record on a courtyard turntable",
   },
 ] as const;
-export function Art({ id, name = "" }: { id: string; name?: string }) {
+export function Art({
+  id,
+  name = "",
+  imageKey,
+}: {
+  id: string;
+  name?: string;
+  imageKey?: string;
+}) {
   const subject = (name + " " + id).toLowerCase();
   const index = /print|studio|art class/.test(subject)
     ? 2
@@ -38,7 +46,7 @@ export function Art({ id, name = "" }: { id: string; name?: string }) {
       : /listen|music|concert/.test(subject)
         ? 3
         : 0;
-  const item = series[index],
+  const item = series.find((s) => s.key === imageKey) || series[index],
     Icon = item.icon;
   return (
     <div className="event-photo">

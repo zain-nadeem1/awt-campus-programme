@@ -6,6 +6,7 @@ export type CampusEvent = {
   startsAt: string;
   availableSeats: number;
   totalSeats: number;
+  imageKey?: string;
 };
 export type Reservation = {
   _id: string;

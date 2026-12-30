@@ -138,6 +138,7 @@ export async function saveEvent(id, body) {
       eventName,
       venue,
       description = "",
+      imageKey = "auto",
       startsAt,
       totalSeats,
     } = { ...existing, ...body };
@@ -147,6 +148,9 @@ export async function saveEvent(id, body) {
       typeof venue !== "string" ||
       !venue.trim() ||
       typeof description !== "string" ||
+      !["auto", "campus", "workshop", "studio", "listening"].includes(
+        imageKey,
+      ) ||
       !Number.isFinite(Date.parse(startsAt)) ||
       !Number.isSafeInteger(totalSeats) ||
       totalSeats < 1 ||
@@ -162,10 +166,11 @@ export async function saveEvent(id, body) {
       description,
       startsAt,
       totalSeats,
+      imageKey,
     ];
     const sql = id
-      ? 'UPDATE campus_events SET "eventName"=$2,venue=$3,description=$4,"startsAt"=$5,"totalSeats"=$6,"updatedAt"=now() WHERE _id=$1 RETURNING *'
-      : 'INSERT INTO campus_events (_id,"eventName",venue,description,"startsAt","totalSeats","createdBy") VALUES ($1,$2,$3,$4,$5,$6,\'staff1\') RETURNING *';
+      ? 'UPDATE campus_events SET "eventName"=$2,venue=$3,description=$4,"startsAt"=$5,"totalSeats"=$6,"imageKey"=$7,"updatedAt"=now() WHERE _id=$1 RETURNING *'
+      : 'INSERT INTO campus_events (_id,"eventName",venue,description,"startsAt","totalSeats","imageKey","createdBy") VALUES ($1,$2,$3,$4,$5,$6,$7,\'staff1\') RETURNING *';
     return (await db.query(sql, args)).rows[0];
   });
 }

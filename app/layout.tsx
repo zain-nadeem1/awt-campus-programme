@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import "./programme.css";
-import { Aperture, Ticket } from "lucide-react";
+import "./workspace.css";
+import { RoleNav } from "@/components/RoleNav";
+import { Aperture } from "lucide-react";
 export const metadata: Metadata = {
   title: {
     default: "Campus Programme · CUI",
@@ -26,12 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </span>{" "}
               Campus Programme
             </Link>
-            <div className="navlinks">
-              <Link href="/resources">Events</Link>
-              <Link className="navpass" href="/dashboard">
-                <Ticket size={16} aria-hidden /> My pass
-              </Link>
-            </div>
+            <RoleNav />
           </nav>
         </header>
         <main id="content" className="wrap">

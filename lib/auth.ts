@@ -22,6 +22,7 @@ export const authOptions: NextAuthOptions = {
           },
           body: JSON.stringify(credentials),
           cache: "no-store",
+          signal: AbortSignal.timeout(12000),
         });
         if (res.status === 401) return null;
         if (!res.ok) throw new Error("Campus API unavailable");

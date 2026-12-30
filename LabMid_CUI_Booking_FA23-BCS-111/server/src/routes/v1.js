@@ -34,11 +34,9 @@ router.get(
       ![page, limit].every((n) => Number.isSafeInteger(n) && n > 0) ||
       limit > 100
     ) {
-      return res
-        .status(422)
-        .json({
-          message: "Use a positive page and a limit between 1 and 100.",
-        });
+      return res.status(422).json({
+        message: "Use a positive page and a limit between 1 and 100.",
+      });
     }
     const q = String(req.query.q ?? "")
       .trim()
@@ -49,7 +47,16 @@ router.get(
           String(v).toLowerCase().includes(q),
         ),
       )
-      .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+      .sort((a, b) =>
+        req.query.sort === "availability"
+          ? b.availableSeats - a.availableSeats ||
+            Date.parse(a.startsAt) - Date.parse(b.startsAt)
+          : req.query.sort === "name"
+            ? a.eventName.localeCompare(b.eventName)
+            : Number(Date.parse(a.startsAt) < Date.now()) -
+                Number(Date.parse(b.startsAt) < Date.now()) ||
+              Date.parse(a.startsAt) - Date.parse(b.startsAt),
+      );
     res.json({
       data: list.slice((page - 1) * limit, page * limit),
       meta: {

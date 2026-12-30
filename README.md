@@ -2,7 +2,7 @@
 
 CSC337 Advanced Web Technologies · Muhammad Zain Nadeem · FA23-BCS-111
 
-Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. The Express backend runs on Render and persists events and reservations in Neon PostgreSQL. The interface includes photographic event cards, interactive programme previews, search filters, and staff event management. The Express service also powers the original Vite midterm client.
+Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. The Express backend runs on Render and persists events and reservations in Neon PostgreSQL. The interface includes selectable photographic event covers, interactive programme previews, role-aware navigation, searchable staff reservations, and visual student passes. The Express service also powers the original Vite midterm client.
 
 ## Live application
 
@@ -32,7 +32,16 @@ Browse or search public events, open an event and reserve seats. The student des
 
 ## Staff event management
 
-Sign in as staff1 and choose **Manage events** on the reservation desk. Publish an event with its name, venue, local start time, description and seat capacity. Edit or delete an event from its row. Active bookings block deletion and set the minimum capacity. The catalogue and detail pages reflect successful changes. The only accounts are student1 and staff1.
+Sign in as staff1 and choose **Manage events** in the navigation. Select **Create event** to open the accessible dialog. Enter a name, venue, local start time, description and seat capacity, then choose a cover from four curated photos or Automatic. The image choice is stored in PostgreSQL and appears on catalogue cards, details and student passes. Edit an event from its card, or use the delete confirmation dialog. Active bookings block deletion and set the minimum capacity. The catalogue and detail pages reflect successful changes. The only accounts are student1 and staff1.
+
+## Using the redesigned workspace
+
+- **Student** — browse the catalogue, search, sort by upcoming date, available seats or name, then reserve. My pass separates upcoming reservations from history and shows cover, date, venue, seat count and status.
+- **Staff** — use status filters and search on Reservations. The table becomes readable cards on mobile. Confirm pending requests, complete confirmed visits, or cancel eligible requests to release seats.
+- **Navigation** — the current page is highlighted, staff management links appear only for staff, and signed-in users can sign out from any page.
+- **Feedback** — loading skeletons, empty states, success messages, inline validation and exact API conflict messages explain what is happening. Sign-in checks service readiness and displays a wake-up message while the free Render service starts.
+
+Cover selection uses bundled, optimized images. It does not upload files or depend on external image URLs. Existing events automatically retain their previous cover selection behavior during the database migration.
 
 ## Midterm review
 
@@ -45,7 +54,7 @@ The v1 routes now provide public search and pagination, username login, validati
 | Method | Path | Access |
 | --- | --- | --- |
 | POST | /api/v1/auth/login | Public; username and password |
-| GET | /api/v1/resources?page=1&limit=3&q=studio | Public |
+| GET | /api/v1/resources?page=1&limit=3&q=studio&sort=upcoming | Public |
 | GET | /api/v1/resources/:id | Public |
 | POST | /api/v1/bookings | Student; resourceId and quantity |
 | GET | /api/v1/bookings/mine | Student |
@@ -56,7 +65,7 @@ NextAuth stores the API token in its encrypted session cookie. The proxy reads i
 
 ## Tests
 
-Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. Two browser tests cover login, reservation persistence after reload, conflict feedback and rollback, staff event creation/editing/deletion, and student access restrictions. Together with the two component tests, all four tests pass.
+Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. Two browser tests cover login, reservation persistence after reload, conflict feedback and rollback, staff event creation/editing/deletion, saved cover selection, inline validation, status filters, mobile overflow, student history, and student access restrictions. Together with the two component tests, all four tests pass.
 
 ## Deployment
 
@@ -69,9 +78,11 @@ See [rendering decisions](DECISIONS.md) and [submission evidence](evidence/).
 | [Home](evidence/home.png) | Interactive photographic programme preview |
 | [Catalogue](evidence/catalogue.png) | Event images, search and pagination |
 | [Event details](evidence/event.png) | Venue, date and availability |
-| [Student dashboard](evidence/dashboard.png) | Personal reservations and booking form |
-| [Staff desk](evidence/staff.png) | Reservation management |
-| [Event management](evidence/event-management.png) | Staff event editor |
+| [Student dashboard](evidence/dashboard.png) | Visual passes, upcoming/history filters and booking form |
+| [Staff desk](evidence/staff.png) | Status filters and responsive reservation table |
+| [Event management](evidence/event-management.png) | Searchable event cards |
+| [Event editor](evidence/event-editor.png) | Accessible dialog and persistent image picker |
+| [Mobile staff desk](evidence/staff-mobile.png) | Reservation cards on a narrow screen |
 | [Mobile](evidence/mobile.png) | Responsive homepage |
 | [Tests](evidence/tests.png) | Passing npm test output |
 | [Logs](evidence/logs.txt) | Live health response and correlated request logs |
