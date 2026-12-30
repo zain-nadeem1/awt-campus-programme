@@ -29,6 +29,7 @@ function Board({ staff = false, events = [], initial = "" }: Props) {
   const list = useQuery<Reservation[]>({
     queryKey: key,
     queryFn: () => api(staff ? "/staff" : "/mine"),
+    refetchInterval: 15000,
   });
   const book = useMutation({
     mutationFn: ({
@@ -104,7 +105,7 @@ function Board({ staff = false, events = [], initial = "" }: Props) {
                   {staff && " · " + r.student?.name}
                 </small>
                 <h3>{r.event?.eventName || "Archived event"}</h3>
-                <span className="pill">{r.status}</span>
+                <span className="pill" data-status={r.status}>{r.status}</span>
                 {staff && ["pending", "confirmed"].includes(r.status) && (
                   <div className="controls">
                     {[

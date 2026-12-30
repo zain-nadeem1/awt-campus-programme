@@ -32,7 +32,7 @@ Sign in as staff1 and choose **Manage events** on the reservation desk. Publish 
 
 The submitted service correctly separated events and reservations, held seats while pending, released seats on cancellation, invalidated the catalogue cache and scoped private Socket.IO updates. Its authenticated catalogue, email login, unversioned routes and Vite UI differed from the final specification. The original README referenced documentation missing from the submission.
 
-The v1 routes now provide public search and pagination, username login, validation with 422, the required roles and a staff desk. Both API versions share the reservation and transition handlers. The legacy routes and Socket.IO service still support the midterm client. Seeded events have stable URLs and event edits validate dates and capacities. In-memory data resets when the API process restarts. Run one long-lived API instance for consistent seat counts.
+The v1 routes now provide public search and pagination, username login, validation with 422, the required roles and a staff desk. Both API versions share the reservation and transition handlers. The legacy routes and Socket.IO service still support the midterm client. Seeded events have stable URLs and event edits validate dates and capacities. Production stores events and reservations in Neon PostgreSQL. Row locks and transactions keep seat counts consistent across concurrent requests. The seed marker prevents a restart from re-creating deleted events. Local development uses embedded PostgreSQL (PGlite) in the ignored .campus-pg folder when DATABASE_URL is absent. Tests use a separate ephemeral database.
 
 ## API and observability
 
@@ -54,7 +54,7 @@ Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use 
 
 ## Deployment
 
-Deploy the Express folder to a long-running Node host with its start script, the host-assigned PORT and a generated JWT_SECRET. For the legacy browser client set CLIENT_ORIGIN to its exact origin. On Vercel, import the repository root using the Next.js preset. Configure API_BASE_URL as the HTTPS origin of the API, NEXTAUTH_URL as the frontend production origin, and NEXTAUTH_SECRET as a separate generated secret. Redeploy after changing variables. Check /api/health and the footer on the deployed site.
+Deploy the Express folder to a long-running Node host with its start script, the host-assigned PORT and a generated JWT_SECRET and the pooled Neon DATABASE_URL in the backend environment. For the legacy browser client set CLIENT_ORIGIN to its exact origin. On Vercel, import the repository root using the Next.js preset. Configure API_BASE_URL as the HTTPS origin of the API, NEXTAUTH_URL as the frontend production origin, and NEXTAUTH_SECRET as a separate generated secret. Redeploy after changing variables. Check /api/health and the footer on the deployed site.
 
 See [rendering decisions](DECISIONS.md) and [submission evidence](evidence/).
 

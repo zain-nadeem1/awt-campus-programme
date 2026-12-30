@@ -1,24 +1,57 @@
-const editions = [
-  { name: "Orientation", style: "orbit", glyph: "◎" },
-  { name: "Workshop", style: "gridart", glyph: "✳" },
-  { name: "Print studio", style: "print", glyph: "◒" },
-  { name: "Listening session", style: "sound", glyph: "≋" },
-];
-export function Art({ id }: { id: string }) {
-  const i = id.includes("workshop")
-    ? 1
-    : id.includes("print")
-      ? 2
-      : id.includes("listening")
+import { Brush, Headphones, Laptop, MapPin } from "lucide-react";
+export const series = [
+  {
+    key: "campus",
+    label: "Campus life",
+    icon: MapPin,
+    query: "orientation",
+    alt: "Students walking through a tree-lined campus courtyard",
+  },
+  {
+    key: "workshop",
+    label: "Workshops",
+    icon: Laptop,
+    query: "workshop",
+    alt: "A student working on a laptop in a sunlit computer lab",
+  },
+  {
+    key: "studio",
+    label: "Open studio",
+    icon: Brush,
+    query: "studio",
+    alt: "Hands pulling vermilion ink across a screen print",
+  },
+  {
+    key: "listening",
+    label: "Listening room",
+    icon: Headphones,
+    query: "listening",
+    alt: "A vinyl record on a courtyard turntable",
+  },
+] as const;
+export function Art({ id, name = "" }: { id: string; name?: string }) {
+  const subject = (name + " " + id).toLowerCase();
+  const index = /print|studio|art class/.test(subject)
+    ? 2
+    : /workshop|tech|code|lab/.test(subject)
+      ? 1
+      : /listen|music|concert/.test(subject)
         ? 3
         : 0;
-  const e = editions[i];
-  const caption = i === 0 && !["welcome-to-cui","orientation"].includes(id) ? "Campus event" : e.name;
+  const item = series[index],
+    Icon = item.icon;
   return (
-    <div aria-hidden="true" className={"poster " + e.style}>
-      <span>CUI &nbsp; / &nbsp; EVENT SERIES</span>
-      <i>{e.glyph}</i>
-      <b>{caption}</b>
+    <div className="event-photo">
+      <img
+        src={"/programme/" + item.key + ".webp"}
+        alt=""
+        loading="lazy"
+        width="768"
+        height="512"
+      />
+      <span>
+        <Icon size={15} aria-hidden /> {item.label}
+      </span>
     </div>
   );
 }

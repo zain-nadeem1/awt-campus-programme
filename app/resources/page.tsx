@@ -31,6 +31,22 @@ export default async function Resources({
           <button>Search ↗</button>
         </div>
       </form>
+      <nav className="search-chips" aria-label="Quick event searches">
+        {["All events", "Workshop", "Studio", "Listening", "Orientation"].map(
+          (label) => {
+            const term = label === "All events" ? "" : label.toLowerCase();
+            return (
+              <Link
+                key={label}
+                aria-current={q.toLowerCase() === term ? "page" : undefined}
+                href={term ? "/resources?q=" + term : "/resources"}
+              >
+                {label}
+              </Link>
+            );
+          },
+        )}
+      </nav>
       <div className="sectionhead">
         <p>{list.meta.total} matching events</p>
         {q && <Link href="/resources">Clear search ×</Link>}

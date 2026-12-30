@@ -24,7 +24,7 @@ export default async function Detail({
     <section className="section">
       <Link href="/resources">← All events</Link>
       <div className="detail">
-        <Art id={id} />
+        <Art id={id} name={e.eventName}/>
         <div>
           <p className="kicker">EVENT ADMISSION</p>
           <h1>{e.eventName}</h1>

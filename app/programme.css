@@ -1,0 +1,232 @@
+.feature-hero {
+  grid-template-columns: 0.95fr 1.1fr;
+  gap: 6%;
+  padding-block: clamp(44px, 6vw, 86px);
+}
+.preview {
+  border: 1px solid #a5b29e;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffdf6;
+  box-shadow: 0 16px 40px #293c2614;
+}
+.preview-photo,
+.event-photo {
+  position: relative;
+  overflow: hidden;
+  background: #d8dece;
+}
+.preview-photo img,
+.event-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.preview-photo {
+  aspect-ratio: 1.5;
+}
+.preview-photo img {
+  animation: photo-in 0.3s ease-out;
+}
+.preview-photo a,
+.event-photo > span {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #fcfaef;
+  color: #193128;
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+.preview-photo a {
+  font: italic 1.8rem Georgia;
+}
+.preview-switch {
+  display: flex;
+  padding: 7px;
+  gap: 3px;
+}
+.preview-switch button {
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 6px;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+.preview-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.preview-switch button:hover:not([aria-pressed="true"]) {
+  background: #e9edda;
+}
+.quicklinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.quicklink {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 24px;
+  background: #fffcf4;
+}
+.quicklink:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+.quicklink > svg:first-child {
+  background: #e2e9be;
+  box-sizing: content-box;
+  padding: 12px;
+  border-radius: 50%;
+}
+.quicklink h2 {
+  font-size: 2rem;
+  margin-bottom: 7px;
+}
+.quicklink p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.event-photo {
+  aspect-ratio: 1.7;
+}
+.event-photo > span {
+  bottom: 12px;
+  left: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.event-photo img {
+  transition: transform 0.35s ease;
+}
+.card:hover .event-photo img {
+  transform: scale(1.035);
+}
+.detail .event-photo {
+  aspect-ratio: 0.96;
+  border-radius: 12px;
+}
+.iconline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.venue {
+  font-size: 0.9rem;
+  color: #41614a;
+  margin-bottom: 0.75rem;
+}
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 10px 24px;
+}
+.search-chips a {
+  font-size: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  padding: 6px 12px;
+  background: white;
+}
+.search-chips a[aria-current="page"] {
+  background: var(--ink);
+  color: white;
+}
+.navpass,
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.mark svg {
+  display: block;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64734b;
+}
+.pill[data-status="pending"] {
+  background: #f6e8bc;
+}
+.pill[data-status="pending"]:before {
+  background: #896218;
+}
+.pill[data-status="cancelled"] {
+  background: #f2ded5;
+}
+.pill[data-status="cancelled"]:before {
+  background: #934b34;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 800px) {
+  .feature-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .preview-switch button span {
+    display: none;
+  }
+  .quicklink {
+    padding: 16px;
+    gap: 10px;
+  }
+  .quicklink h2 {
+    font-size: 1.55rem;
+  }
+}
+@media (max-width: 620px) {
+  .feature-hero,
+  .quicklinks {
+    grid-template-columns: 1fr;
+  }
+  .feature-hero {
+    gap: 25px;
+  }
+  .preview-switch button span {
+    display: inline;
+  }
+  .detail .event-photo {
+    aspect-ratio: 1.6;
+  }
+  .quicklinks {
+    gap: 12px;
+  }
+  .preview-switch button {
+    font-size: 0.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-photo img,
+  .preview-photo img {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import { query } from "./database.js";
 import http from "node:http";
 import { randomUUID } from "node:crypto";
 import cors from "cors";
@@ -38,9 +39,14 @@ app.use(
   cors({ origin, credentials: true }),
   express.json({ limit: "1mb" }),
 );
-app.get("/api/health", (_req, res) =>
-  res.json({ status: "ok", storage: "in-memory" }),
-);
+app.get("/api/health", async (_req, res) => {
+  try {
+    await query("SELECT 1");
+    res.json({ status: "ok", storage: "postgresql" });
+  } catch {
+    res.status(503).json({ status: "degraded", storage: "unavailable" });
+  }
+});
 app.use("/api/v1", v1);
 app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);

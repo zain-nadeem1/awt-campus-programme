@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Art } from "@/components/Art";
+import { ArrowRight, Ticket, CalendarSearch } from "lucide-react";
+import { ProgrammePreview } from "@/components/ProgrammePreview";
 export default function Home() {
   return (
     <>
-      <section className="hero">
+      <section className="hero feature-hero">
         <div>
           <p className="kicker">COMSATS UNIVERSITY ISLAMABAD</p>
           <h1>
@@ -12,50 +13,32 @@ export default function Home() {
             <em>Programme.</em>
           </h1>
           <p className="intro">
-            Workshops, gatherings and open studios at CUI. Explore the programme
-            and save yourself a seat.
+            Workshops, gatherings and open studios at CUI. Find your next event
+            and reserve a seat.
           </p>
           <Link className="button" href="/resources">
-            Explore events <span>↗</span>
+            Explore events <ArrowRight size={18} aria-hidden />
           </Link>
         </div>
-        <div className="ticket">
-          <div className="ticketTop">
-            <b>CUI</b>
-            <span>CAMPUS ADMISSION</span>
-          </div>
-          <div className="rosette" aria-hidden="true">
-            ✳
-          </div>
-          <div className="stub">
-            <strong>Campus pass</strong>
-            <span className="barcode" aria-hidden="true" />
-          </div>
-        </div>
+        <ProgrammePreview />
       </section>
-      <section className="section">
-        <div className="sectionhead">
-          <h2>Explore the programme</h2>
-          <Link href="/resources">All events ↗</Link>
-        </div>
-        <div className="highlights">
-          {[
-            ["orientation", "Orientation", "Campus events"],
-            [
-              "workshop",
-              "Workshops",
-              "Hands-on learning",
-            ],
-          ].map(([id, name, venue]) => (
-            <Link className="highlight" href={"/resources?q=" + id} key={id}>
-              <Art id={id} />
-              <div>
-                <small>{venue}</small>
-                <h3>{name} ↗</h3>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <section className="section quicklinks">
+        <Link className="quicklink" href="/resources">
+          <CalendarSearch aria-hidden />
+          <div>
+            <h2>Event catalogue</h2>
+            <p>Browse the programme by event or venue.</p>
+          </div>
+          <ArrowRight aria-hidden />
+        </Link>
+        <Link className="quicklink" href="/dashboard">
+          <Ticket aria-hidden />
+          <div>
+            <h2>My pass</h2>
+            <p>View your reservations and their status.</p>
+          </div>
+          <ArrowRight aria-hidden />
+        </Link>
       </section>
     </>
   );

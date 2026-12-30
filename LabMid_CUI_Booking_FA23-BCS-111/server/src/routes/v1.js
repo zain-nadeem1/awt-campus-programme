@@ -1,16 +1,9 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import {
-  users,
-  events,
-  reservations,
-  publicUser,
-  eventView,
-  reservationView,
-} from "../store.js";
+import { users, listEvents, findEvent, publicUser, route } from "../store.js";
 import { authenticate, allow } from "../middleware/auth.js";
-import { createReservation, changeStatus } from "./reservations.js";
+import { createReservation, changeStatus, mine, all } from "./reservations.js";
 
 const router = Router();
 router.post("/auth/login", async (req, res, next) => {
@@ -32,70 +25,62 @@ router.post("/auth/login", async (req, res, next) => {
     next(error);
   }
 });
-router.get("/resources", (req, res) => {
-  const page = Number(req.query.page ?? 1),
-    limit = Number(req.query.limit ?? 6);
-  if (
-    ![page, limit].every((n) => Number.isSafeInteger(n) && n > 0) ||
-    limit > 100
-  ) {
-    return res
-      .status(422)
-      .json({ message: "Use a positive page and a limit between 1 and 100." });
-  }
-  const q = String(req.query.q ?? "")
-    .trim()
-    .toLowerCase();
-  const list = events
-    .filter((e) =>
-      [e.eventName, e.venue, e.description].some((v) =>
-        String(v).toLowerCase().includes(q),
-      ),
-    )
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
-  res.json({
-    data: list.slice((page - 1) * limit, page * limit).map(eventView),
-    meta: {
-      page,
-      limit,
-      total: list.length,
-      totalPages: Math.ceil(list.length / limit),
-    },
-  });
-});
-router.get("/resources/:id", (req, res) => {
-  const event = events.find((e) => e._id === req.params.id);
-  if (!event) return res.status(404).json({ message: "Event not found" });
-  res.json(eventView(event));
-});
+router.get(
+  "/resources",
+  route(async (req, res) => {
+    const page = Number(req.query.page ?? 1),
+      limit = Number(req.query.limit ?? 6);
+    if (
+      ![page, limit].every((n) => Number.isSafeInteger(n) && n > 0) ||
+      limit > 100
+    ) {
+      return res
+        .status(422)
+        .json({
+          message: "Use a positive page and a limit between 1 and 100.",
+        });
+    }
+    const q = String(req.query.q ?? "")
+      .trim()
+      .toLowerCase();
+    const list = (await listEvents())
+      .filter((e) =>
+        [e.eventName, e.venue, e.description].some((v) =>
+          String(v).toLowerCase().includes(q),
+        ),
+      )
+      .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    res.json({
+      data: list.slice((page - 1) * limit, page * limit),
+      meta: {
+        page,
+        limit,
+        total: list.length,
+        totalPages: Math.ceil(list.length / limit),
+      },
+    });
+  }),
+);
+router.get(
+  "/resources/:id",
+  route(async (req, res) => res.json(await findEvent(req.params.id))),
+);
 router.use("/bookings", authenticate);
-router.post("/bookings", allow("student"), (req, res) => {
+router.post("/bookings", allow("student"), (req, res, next) => {
   if (
     typeof req.body.resourceId !== "string" ||
     !req.body.resourceId.trim() ||
     !Number.isSafeInteger(req.body.quantity ?? 1) ||
     (req.body.quantity ?? 1) < 1
   ) {
-    return res
-      .status(422)
-      .json({
-        message: "Choose an event and enter a positive whole number of seats.",
-      });
+    return res.status(422).json({
+      message: "Choose an event and enter a positive whole number of seats.",
+    });
   }
   req.params.eventId = req.body.resourceId;
-  return createReservation(req, res);
+  return createReservation(req, res, next);
 });
-router.get("/bookings/mine", allow("student"), (req, res) =>
-  res.json(
-    reservations
-      .filter((r) => r.student === req.user.id)
-      .slice()
-      .reverse()
-      .map(reservationView),
-  ),
-);
-router.get("/bookings", allow("staff"), (_req, res) =>
-  res.json(reservations.slice().reverse().map(reservationView)),
-);
+router.get("/bookings/mine", allow("student"), mine);
+router.get("/bookings", allow("staff"), all);
 router.patch("/bookings/:id/status", allow("staff"), changeStatus);
 export default router;
