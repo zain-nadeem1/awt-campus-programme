@@ -2,7 +2,13 @@
 
 CSC337 Advanced Web Technologies · Muhammad Zain Nadeem · FA23-BCS-111
 
-Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. The Express service also powers the original Vite midterm client.
+Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. The Express backend runs on Render and persists events and reservations in Neon PostgreSQL. The interface includes photographic event cards, interactive programme previews, search filters, and staff event management. The Express service also powers the original Vite midterm client.
+
+## Live application
+
+[Open Campus Programme](https://campus-programme.vercel.app) · [Health check](https://campus-programme.vercel.app/api/health)
+
+![Campus Programme home](evidence/home.png)
 
 ## Run locally
 
@@ -50,11 +56,23 @@ NextAuth stores the API token in its encrypted session cookie. The proxy reads i
 
 ## Tests
 
-Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. The browser test covers login, successful reservation, page reload, conflict feedback and rollback.
+Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. Two browser tests cover login, reservation persistence after reload, conflict feedback and rollback, staff event creation/editing/deletion, and student access restrictions. Together with the two component tests, all four tests pass.
 
 ## Deployment
 
 Deploy the Express folder to a long-running Node host with its start script, the host-assigned PORT and a generated JWT_SECRET and the pooled Neon DATABASE_URL in the backend environment. For the legacy browser client set CLIENT_ORIGIN to its exact origin. On Vercel, import the repository root using the Next.js preset. Configure API_BASE_URL as the HTTPS origin of the API, NEXTAUTH_URL as the frontend production origin, and NEXTAUTH_SECRET as a separate generated secret. Redeploy after changing variables. Check /api/health and the footer on the deployed site.
 
 See [rendering decisions](DECISIONS.md) and [submission evidence](evidence/).
+
+| Evidence | Current application view |
+| --- | --- |
+| [Home](evidence/home.png) | Interactive photographic programme preview |
+| [Catalogue](evidence/catalogue.png) | Event images, search and pagination |
+| [Event details](evidence/event.png) | Venue, date and availability |
+| [Student dashboard](evidence/dashboard.png) | Personal reservations and booking form |
+| [Staff desk](evidence/staff.png) | Reservation management |
+| [Event management](evidence/event-management.png) | Staff event editor |
+| [Mobile](evidence/mobile.png) | Responsive homepage |
+| [Tests](evidence/tests.png) | Passing npm test output |
+| [Logs](evidence/logs.txt) | Live health response and correlated request logs |
 
