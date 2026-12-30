@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { signOut } from "next-auth/react";
 import {
@@ -73,6 +74,7 @@ function Board({ staff = false, events = [], initial = "" }: Props) {
         </button>
       </div>
       <h1>{staff ? "Reservation desk" : "My reservations"}</h1>
+      {staff && <p className="mb-6"><Link className="button" href="/staff/events">Manage events ↗</Link></p>}
       <div className={staff ? "" : "bookinggrid"}>
         <div>
           <h2>{staff ? "Campus reservations" : "Reservation history"}</h2>

@@ -13,11 +13,12 @@ export function Art({ id }: { id: string }) {
         ? 3
         : 0;
   const e = editions[i];
+  const caption = i === 0 && !["welcome-to-cui","orientation"].includes(id) ? "Campus event" : e.name;
   return (
     <div aria-hidden="true" className={"poster " + e.style}>
       <span>CUI &nbsp; / &nbsp; EVENT SERIES</span>
       <i>{e.glyph}</i>
-      <b>{e.name}</b>
+      <b>{caption}</b>
     </div>
   );
 }

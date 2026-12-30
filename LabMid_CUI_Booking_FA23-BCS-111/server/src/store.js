@@ -21,9 +21,6 @@ export async function initializeStore() {
   const accounts = [
     ["Programme Student", "student1@cui.edu.pk", "pass1234", "student"],
     ["Programme Staff", "staff1@cui.edu.pk", "pass1234", "staff"],
-    ["System Administrator", "admin@cui.edu.pk", "ChangeMe123!", "admin"],
-    ["Demo Staff", "staff@cui.edu.pk", "Staff123!", "staff"],
-    ["Demo Student", "student@cui.edu.pk", "Student123!", "student"],
   ];
   for (const [name, email, password, role] of accounts)
     users.push({

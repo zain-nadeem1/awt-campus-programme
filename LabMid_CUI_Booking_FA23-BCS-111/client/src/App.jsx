@@ -8,7 +8,7 @@ const SOCKET = import.meta.env.VITE_SOCKET_URL || "http://localhost:4000";
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem("token") || "");
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user") || "null"));
-  const [email, setEmail] = useState("student@cui.edu.pk");
+  const [email, setEmail] = useState("student1@cui.edu.pk");
   const [password, setPassword] = useState("");
   const [events, setEvents] = useState([]);
   const [mine, setMine] = useState([]);
@@ -115,7 +115,7 @@ export default function App() {
         <button>Sign in</button>
       </form>
       {notice && <p className="notice">{notice}</p>}
-      <small>Accounts are provisioned by an administrator.</small>
+      <small>Use your assigned student or staff account.</small>
     </section>
   </main>;
 

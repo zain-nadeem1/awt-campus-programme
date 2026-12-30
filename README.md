@@ -24,6 +24,10 @@ Set independent random values for NEXTAUTH_SECRET in .env.local and JWT_SECRET i
 
 Browse or search public events, open an event and reserve seats. The student desk shows the reservation during submission. A capacity conflict removes the temporary item and displays the API message. Staff can confirm, complete or cancel eligible reservations.
 
+## Staff event management
+
+Sign in as staff1 and choose **Manage events** on the reservation desk. Publish an event with its name, venue, local start time, description and seat capacity. Edit or delete an event from its row. Active bookings block deletion and set the minimum capacity. The catalogue and detail pages reflect successful changes. The only accounts are student1 and staff1.
+
 ## Midterm review
 
 The submitted service correctly separated events and reservations, held seats while pending, released seats on cancellation, invalidated the catalogue cache and scoped private Socket.IO updates. Its authenticated catalogue, email login, unversioned routes and Vite UI differed from the final specification. The original README referenced documentation missing from the submission.

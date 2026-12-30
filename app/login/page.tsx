@@ -16,7 +16,9 @@ export default async function Page({
       </div>
       <Login
         destination={
-          /^\/(dashboard|staff)(\?|$)/.test(url) ? url : "/dashboard"
+          /^\/(dashboard|staff(?:\/events)?)(\?|$)/.test(url)
+            ? url
+            : "/dashboard"
         }
       />
     </section>

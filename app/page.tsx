@@ -35,19 +35,19 @@ export default function Home() {
       </section>
       <section className="section">
         <div className="sectionhead">
-          <h2>Programme highlights</h2>
+          <h2>Explore the programme</h2>
           <Link href="/resources">All events ↗</Link>
         </div>
         <div className="highlights">
           {[
-            ["welcome-to-cui", "Welcome to CUI", "Main Auditorium"],
+            ["orientation", "Orientation", "Campus events"],
             [
-              "web-technologies-workshop",
-              "Web Technologies Workshop",
-              "Computer Lab 2",
+              "workshop",
+              "Workshops",
+              "Hands-on learning",
             ],
           ].map(([id, name, venue]) => (
-            <Link className="highlight" href={"/resources/" + id} key={id}>
+            <Link className="highlight" href={"/resources?q=" + id} key={id}>
               <Art id={id} />
               <div>
                 <small>{venue}</small>

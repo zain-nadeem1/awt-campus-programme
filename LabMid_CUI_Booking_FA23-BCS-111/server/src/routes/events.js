@@ -24,21 +24,22 @@ router.get("/", (req, res) => {
   cacheSet("events:catalogue:v1", data, 30);
   res.json({ source: "memory", data });
 });
-router.post("/", allow("staff", "admin"), async (req, res) => {
+router.post("/", allow("staff"), async (req, res) => {
   const { eventName, description = "", venue, startsAt, totalSeats } = req.body;
   if (
-    !eventName ||
-    !venue ||
+    typeof eventName !== "string" ||
+    !eventName.trim() ||
+    typeof description !== "string" ||
+    typeof venue !== "string" ||
+    !venue.trim() ||
     !Number.isFinite(Date.parse(startsAt)) ||
     !Number.isInteger(totalSeats) ||
     totalSeats < 1
   )
-    return res
-      .status(400)
-      .json({
-        message:
-          "eventName, venue, startsAt and positive integer totalSeats are required",
-      });
+    return res.status(400).json({
+      message:
+        "eventName, venue, startsAt and positive integer totalSeats are required",
+    });
   const now = new Date().toISOString();
   const e = {
     _id: id(),
@@ -56,7 +57,7 @@ router.post("/", allow("staff", "admin"), async (req, res) => {
   invalidateEventCatalogue();
   res.status(201).json(eventView(e));
 });
-router.get("/:id/reservations", allow("staff", "admin"), (req, res) => {
+router.get("/:id/reservations", allow("staff"), (req, res) => {
   if (!events.some((e) => e._id === req.params.id))
     return res.status(404).json({ message: "Event not found" });
   res.json(
@@ -71,10 +72,12 @@ router.get("/:id", (req, res) => {
   if (!e) return res.status(404).json({ message: "Event not found" });
   res.json(eventView(e));
 });
-router.put("/:id", allow("staff", "admin"), (req, res) => {
+router.put("/:id", allow("staff"), (req, res) => {
   const e = events.find((x) => x._id === req.params.id);
   if (!e) return res.status(404).json({ message: "Event not found" });
   if (
+    (req.body.description !== undefined &&
+      typeof req.body.description !== "string") ||
     ["eventName", "venue"].some(
       (k) =>
         req.body[k] !== undefined &&
@@ -93,11 +96,9 @@ router.put("/:id", allow("staff", "admin"), (req, res) => {
       totalSeats < 1 ||
       totalSeats < e.reservedSeats)
   )
-    return res
-      .status(409)
-      .json({
-        message: "totalSeats cannot be lower than seats already reserved",
-      });
+    return res.status(409).json({
+      message: "totalSeats cannot be lower than seats already reserved",
+    });
   for (const k of [
     "eventName",
     "description",
@@ -111,7 +112,7 @@ router.put("/:id", allow("staff", "admin"), (req, res) => {
   emitSeatsChanged(e);
   res.json(eventView(e));
 });
-router.delete("/:id", allow("staff", "admin"), (req, res) => {
+router.delete("/:id", allow("staff"), (req, res) => {
   const i = events.findIndex((x) => x._id === req.params.id);
   if (i < 0) return res.status(404).json({ message: "Event not found" });
   if (
