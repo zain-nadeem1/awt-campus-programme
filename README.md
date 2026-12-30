@@ -1,6 +1,6 @@
 # Campus Programme
 
-CSC337 Advanced Web Technologies · Zain Nadeem · FA23-BCS-111
+CSC337 Advanced Web Technologies · Muhammad Zain Nadeem · FA23-BCS-111
 
 Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. The Express service also powers the original Vite midterm client.
 

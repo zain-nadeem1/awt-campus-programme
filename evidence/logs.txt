@@ -1,0 +1,14 @@
+curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-111
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Wed, 30 Dec 2026 10:25:18 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"healthy","uptime":26.6917081,"timestamp":"2026-12-30T10:25:18.083Z","dependencies":{"api":"up"}}
+
+{"level":30,"time":1798626318038,"pid":17960,"hostname":"Zain","correlationId":"exam-FA23-BCS-111","method":"GET","path":"/api/health","msg":"request started"}
+{"level":30,"time":1798626318087,"pid":17960,"hostname":"Zain","correlationId":"exam-FA23-BCS-111","method":"GET","path":"/api/health","status":200,"msg":"request completed"}
