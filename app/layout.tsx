@@ -4,7 +4,7 @@ import "./globals.css";
 import "./programme.css";
 import "./workspace.css";
 import { RoleNav } from "@/components/RoleNav";
-import { Aperture } from "lucide-react";
+import { Aperture, Activity } from "lucide-react";
 export const metadata: Metadata = {
   title: {
     default: "Campus Programme · CUI",
@@ -39,6 +39,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <span>
               Campus Programme <b> / </b> CUI
             </span>
+            <a className="status-link" href="/api/health">
+              <Activity size={15} aria-hidden />
+              System status
+            </a>
             <span>Muhammad Zain Nadeem · FA23-BCS-111</span>
           </div>
         </footer>

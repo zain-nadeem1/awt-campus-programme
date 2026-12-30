@@ -626,3 +626,10 @@ textarea {
   background: #e3eacb;
   color: var(--ink);
 }
+
+.status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
