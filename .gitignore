@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+CSC337 Lab Final Term Exam.docx
+*.docx
+

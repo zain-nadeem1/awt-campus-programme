@@ -1,0 +1,11 @@
+import Link from 'next/link';
+import {catalogue} from '@/lib/api';
+import {EventCard} from '@/components/EventCard';
+export const dynamic='force-dynamic';
+export default async function Resources({searchParams}:{searchParams:Promise<{q?:string;page?:string}>}){
+ const params=await searchParams;
+ const q=String(params.q||'').trim(),page=Math.max(1,parseInt(params.page||'1')||1);
+ const list=await catalogue(new URLSearchParams({q,page:String(page),limit:'3'}).toString());
+ const url=(p:number)=>'/resources?'+new URLSearchParams({q,page:String(p)});
+ return <section className="section"><p className="kicker">CAMPUS PROGRAMME</p><h1>Event catalogue</h1><form className="search"><label htmlFor="q">Search events</label><div><input id="q" name="q" defaultValue={q} placeholder="Event, venue or keyword"/><button>Search ↗</button></div></form><div className="sectionhead"><p>{list.meta.total} matching events</p>{q&&<Link href="/resources">Clear search ×</Link>}</div><div className="cards">{list.data.map(e=><EventCard key={e._id} event={e}/>)}</div>{!list.data.length&&<p className="box">No events on this page. <Link href="/resources">Browse all events ↗</Link></p>}<nav className="pager" aria-label="Catalogue pages">{page>1&&<Link href={url(page-1)}>← Previous</Link>}<span>Page {page} of {Math.max(page,list.meta.totalPages)}</span>{page<list.meta.totalPages&&<Link href={url(page+1)}>Next →</Link>}</nav></section>
+}
