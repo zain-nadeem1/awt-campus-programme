@@ -1,14 +1,19 @@
-curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" http://localhost:3000/api/health
+curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" https://campus-programme.vercel.app/api/health
 HTTP/1.1 200 OK
-x-correlation-id: exam-FA23-BCS-111
-vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
-content-type: application/json
-Date: Wed, 30 Dec 2026 10:25:18 GMT
-Connection: keep-alive
-Keep-Alive: timeout=5
+Age: 0
+Cache-Control: public, max-age=0, must-revalidate
+Content-Type: application/json
+Date: Wed, 30 Dec 2026 17:40:42 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Correlation-Id: exam-FA23-BCS-111
+X-Matched-Path: /api/health
+X-Vercel-Cache: MISS
+X-Vercel-Id: bom1::iad1::fzccd-1798652441863-d97c946ca235
 Transfer-Encoding: chunked
 
-{"status":"healthy","uptime":26.6917081,"timestamp":"2026-12-30T10:25:18.083Z","dependencies":{"api":"up"}}
+{"status":"healthy","uptime":248.501256512,"timestamp":"2026-12-30T17:40:42.516Z","dependencies":{"api":"up"}}
 
-{"level":30,"time":1798626318038,"pid":17960,"hostname":"Zain","correlationId":"exam-FA23-BCS-111","method":"GET","path":"/api/health","msg":"request started"}
-{"level":30,"time":1798626318087,"pid":17960,"hostname":"Zain","correlationId":"exam-FA23-BCS-111","method":"GET","path":"/api/health","status":200,"msg":"request completed"}
+{"level":30,"time":1798652442383,"pid":37,"hostname":"srv-dcqema7b9u1s73chrtp0-hibernate-7f46f55595-md595","correlationId":"exam-FA23-BCS-111","method":"GET","path":"/api/health","msg":"request started"}
+{"level":30,"time":1798652442386,"pid":37,"hostname":"srv-dcqema7b9u1s73chrtp0-hibernate-7f46f55595-md595","correlationId":"exam-FA23-BCS-111","method":"GET","path":"/api/health","status":200,"msg":"request completed"}
