@@ -2,7 +2,7 @@
 
 CSC337 Advanced Web Technologies · Muhammad Zain Nadeem · FA23-BCS-111
 
-Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. The Express backend runs on Render and persists events and reservations in Neon PostgreSQL. The interface includes selectable photographic event covers, interactive programme previews, role-aware navigation, searchable staff reservations, and visual student passes. The Express service also powers the original Vite midterm client.
+Variant 1 pairs campus events with reservations. The final frontend uses Next.js App Router, TypeScript, Tailwind, NextAuth Credentials and TanStack Query. Next.js Route Handlers and shared server-side operations run on Vercel and persist events and reservations in Neon PostgreSQL. The live application no longer calls Render. The interface includes selectable photographic event covers, interactive programme previews, role-aware navigation, searchable staff reservations, and visual student passes. The original Express/Socket.IO service and Vite midterm client remain in the repository as legacy reference code.
 
 ## Live application
 
@@ -16,12 +16,10 @@ Use Node.js 22 or newer. From the repository root in PowerShell:
 
 ```powershell
 npm ci
-npm --prefix LabMid_CUI_Booking_FA23-BCS-111/server ci
 Copy-Item .env.example .env.local
-Copy-Item LabMid_CUI_Booking_FA23-BCS-111/server/.env.example LabMid_CUI_Booking_FA23-BCS-111/server/.env
 ```
 
-Set independent random values for NEXTAUTH_SECRET in .env.local and JWT_SECRET in the API .env. Generate each value with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Run `npm run api` and `npm run dev` in two terminals. Open http://localhost:3000.
+Set independent random values for NEXTAUTH_SECRET and JWT_SECRET in .env.local. Set NEXTAUTH_URL=http://localhost:3000. Configure DATABASE_URL for a development PostgreSQL database, or set LOCAL_PG_DIR=./.campus-pg for local embedded PostgreSQL (PGlite). Run `npm run dev` and open http://localhost:3000. No separate API process is required.
 
 | Role | Username | Password |
 | --- | --- | --- |
@@ -39,7 +37,7 @@ Sign in as staff1 and choose **Manage events** in the navigation. Select **Creat
 - **Student** — browse the catalogue, search, sort by upcoming date, available seats or name, then reserve. My pass separates upcoming reservations from history and shows cover, date, venue, seat count and status.
 - **Staff** — use status filters and search on Reservations. The table becomes readable cards on mobile. Confirm pending requests, complete confirmed visits, or cancel eligible requests to release seats.
 - **Navigation** — the current page is highlighted, staff management links appear only for staff, and signed-in users can sign out from any page.
-- **Feedback** — loading skeletons, empty states, success messages, inline validation and exact API conflict messages explain what is happening. Sign-in checks service readiness and displays a wake-up message while the free Render service starts.
+- **Feedback** — loading skeletons, empty states, success messages, inline validation and exact API conflict messages explain what is happening. Sign-in checks the integrated backend and database readiness before authenticating.
 
 Cover selection uses bundled, optimized images. It does not upload files or depend on external image URLs. Existing events automatically retain their previous cover selection behavior during the database migration.
 
@@ -47,7 +45,7 @@ Cover selection uses bundled, optimized images. It does not upload files or depe
 
 The submitted service correctly separated events and reservations, held seats while pending, released seats on cancellation, invalidated the catalogue cache and scoped private Socket.IO updates. Its authenticated catalogue, email login, unversioned routes and Vite UI differed from the final specification. The original README referenced documentation missing from the submission.
 
-The v1 routes now provide public search and pagination, username login, validation with 422, the required roles and a staff desk. Both API versions share the reservation and transition handlers. The legacy routes and Socket.IO service still support the midterm client. Seeded events have stable URLs and event edits validate dates and capacities. Production stores events and reservations in Neon PostgreSQL. Row locks and transactions keep seat counts consistent across concurrent requests. The seed marker prevents a restart from re-creating deleted events. Local development uses embedded PostgreSQL (PGlite) in the ignored .campus-pg folder when DATABASE_URL is absent. Tests use a separate ephemeral database.
+The v1 routes now provide public search and pagination, username login, validation with 422, the required roles and a staff desk. The deployed Next.js backend preserves the reservation and transition rules. The separate legacy Express routes and Socket.IO service are retained only for the midterm client. Seeded events have stable URLs and event edits validate dates and capacities. Production stores events and reservations in Neon PostgreSQL. Row locks and transactions keep seat counts consistent across concurrent requests. The seed marker prevents a restart from re-creating deleted events. Local development uses embedded PostgreSQL (PGlite) when DATABASE_URL is absent and LOCAL_PG_DIR is explicitly configured. Tests use a separate ephemeral database.
 
 ## API and observability
 
@@ -61,15 +59,17 @@ The v1 routes now provide public search and pagination, username login, validati
 | GET | /api/v1/bookings | Staff |
 | PATCH | /api/v1/bookings/:id/status | Staff; status |
 
-NextAuth stores the API token in its encrypted session cookie. The proxy reads it server-side and checks the role. The Express routes independently enforce permissions. The Next.js health endpoint retries transient gateway/network failures within a 45-second total budget and returns 503 if the API remains unavailable. The Vercel function permits 60 seconds; sign-in allows two readiness probes with a 50-second client timeout each, then shows a retry message. This handles ordinary free Render wake-up delays but does not hide a genuine backend outage. Use `curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" http://localhost:3000/api/health` to correlate the front and back end logs.
+NextAuth stores the API token in its encrypted session cookie. Route Handlers check the role, and shared backend operations independently validate the API token and permissions. Server Components call the shared backend directly; browser clients use same-origin API routes. GET /api/health checks backend initialization and PostgreSQL connectivity, returning status, uptime, timestamp and dependencies.api, with HTTP 200 when healthy and 503 when unavailable. Pino logs request start and completion with the correlation ID provided or generated by middleware. Use `curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" https://campus-programme.vercel.app/api/health` to check the live service.
 
 ## Tests
 
-Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. Two browser tests cover login, reservation persistence after reload, conflict feedback and rollback, staff event creation/editing/deletion, saved cover selection, inline validation, status filters, mobile overflow, student history, and student access restrictions. Four health-probe regression tests cover wake-up recovery, bounded outage handling, unhealthy storage and transient network failures. Together with the two component tests and two browser tests, the suite contains eight tests.
+Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. Playwright starts the production Next.js server on port 3100 with an isolated PGlite database; it does not start Express. The eight tests comprise two component tests, three health tests, two existing student/staff browser workflows and one integrated API test. Coverage includes login, reservation persistence, optimistic rollback, event CRUD, permissions, responsive behavior, API validation and concurrent last-seat requests (one 201 and one 409). Migration verification passed the build and all eight tests. Existing screenshots and evidence files are retained from earlier runs; they are not newly captured migration evidence.
 
 ## Deployment
 
-Deploy the Express folder to a long-running Node host with its start script, the host-assigned PORT and a generated JWT_SECRET and the pooled Neon DATABASE_URL in the backend environment. For the legacy browser client set CLIENT_ORIGIN to its exact origin. On Vercel, import the repository root using the Next.js preset. Configure API_BASE_URL as the HTTPS origin of the API, NEXTAUTH_URL as the frontend production origin, and NEXTAUTH_SECRET as a separate generated secret. Redeploy after changing variables. Check /api/health and the footer on the deployed site.
+Deploy the repository root to the existing Vercel project using the Next.js preset. Configure DATABASE_URL (the pooled Neon connection), JWT_SECRET, NEXTAUTH_URL and NEXTAUTH_SECRET in Vercel's environment settings. Keep the same database and secrets during migration to preserve stored data and token compatibility. API_BASE_URL is no longer used. Both the site and /api/health URLs remain unchanged. Render is not required by the deployed application; its old service has not been deleted. The original midterm code can still be run separately for reference.
+
+See [backend migration details](BACKEND_MIGRATION.md).
 
 See [rendering decisions](DECISIONS.md) and [submission evidence](evidence/).
 
