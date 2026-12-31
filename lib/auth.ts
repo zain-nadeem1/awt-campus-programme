@@ -1,6 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { apiUrl } from "./api";
+import { apiUrl, backendFetch } from "./api";
 export const authOptions: NextAuthOptions = {
   pages: { signIn: "/login" },
   session: { strategy: "jwt", maxAge: 86400 },
@@ -12,7 +12,7 @@ export const authOptions: NextAuthOptions = {
         password: { type: "password" },
       },
       async authorize(credentials, request) {
-        const res = await fetch(apiUrl("/api/v1/auth/login"), {
+        const res = await backendFetch(apiUrl("/api/v1/auth/login"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

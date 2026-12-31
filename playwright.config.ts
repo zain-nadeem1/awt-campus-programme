@@ -12,21 +12,11 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "npm run api",
-      url: "http://127.0.0.1:4100/api/health",
-      env: {
-        PORT: "4100",
-        DATABASE_URL: "",
-        LOCAL_PG_DIR: "memory://",
-        JWT_SECRET: randomUUID(),
-      },
-      reuseExistingServer: false,
-    },
-    {
       command: "npm run start -- -p 3100",
       url: baseURL,
       env: {
-        API_BASE_URL: "http://127.0.0.1:4100",
+        DATABASE_URL: "",
+        LOCAL_PG_DIR: "./test-results/database-" + randomUUID(),
         NEXTAUTH_URL: baseURL,
         NEXTAUTH_SECRET: randomUUID(),
       },

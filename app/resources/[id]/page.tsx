@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { apiUrl } from "@/lib/api";
+import { apiUrl, backendFetch } from "@/lib/api";
 import { CampusEvent, eventDate } from "@/lib/model";
 import { Art } from "@/components/Art";
 export const revalidate = 60;
@@ -13,7 +13,7 @@ export default async function Detail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const res = await fetch(
+  const res = await backendFetch(
     apiUrl("/api/v1/resources/" + encodeURIComponent(id)),
     { next: { revalidate: 60 } },
   );

@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
-import { apiUrl } from "@/lib/api";
+import { apiUrl, backendFetch } from "@/lib/api";
 import { logged } from "@/lib/log";
 type Context = { params: Promise<{ action?: string[] }> };
 async function handle(req: NextRequest, ctx: Context) {
@@ -31,7 +31,7 @@ async function handle(req: NextRequest, ctx: Context) {
       path += "/" + encodeURIComponent(parts[0]) + "/status";
     else if (req.method !== "POST" || parts.length)
       return Response.json({ message: "Unknown action" }, { status: 404 });
-    const res = await fetch(apiUrl(path), {
+    const res = await backendFetch(apiUrl(path), {
       method: req.method,
       headers: {
         authorization: "Bearer " + token.accessToken,

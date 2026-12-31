@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { revalidatePath } from "next/cache";
-import { apiUrl } from "@/lib/api";
+import { apiUrl, backendFetch } from "@/lib/api";
 import { logged } from "@/lib/log";
 
 type Context = { params: Promise<{ id?: string[] }> };
@@ -29,7 +29,7 @@ async function handle(req: NextRequest, ctx: Context) {
         { status: 404 },
       );
     }
-    const result = await fetch(
+    const result = await backendFetch(
       apiUrl("/api/events" + (item ? "/" + ids[0] : "")),
       {
         method: req.method,
