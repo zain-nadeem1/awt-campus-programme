@@ -14,7 +14,7 @@ test("staff manages the public catalogue while students can only reserve", async
   const name = "Campus Studio " + Date.now();
   expect((await page.request.get("/api/staff/events")).status()).toBe(401);
   await signIn(page, "staff1");
-  await page.getByRole("link", { name: /Manage events/ }).click();
+  await page.getByRole("navigation", { name: "Workspace" }).getByRole("link", { name: "Manage events" }).click();
   await page.getByRole("button", { name: "Create event" }).click();
   const editor = page.locator("#event-editor");
   await editor.getByRole("button", { name: "Publish event" }).click();
@@ -92,7 +92,7 @@ test("staff manages the public catalogue while students can only reserve", async
   await student.getByRole("button",{name:/^History/}).click();
   await expect(student.getByRole("listitem").filter({hasText:name})).toContainText("cancelled");
   await page.setViewportSize({width:1280,height:900});
-  await page.getByRole("link", { name: /Manage events/ }).click();
+  await page.getByRole("navigation", { name: "Workspace" }).getByRole("link", { name: "Manage events" }).click();
   await row.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("button", { name: "Delete event", exact: true }).click();
   await expect(row).toHaveCount(0);

@@ -51,7 +51,17 @@ export function Art({
   return (
     <div className="event-photo">
       <img
-        src={"/programme/" + item.key + ".webp"}
+        src={
+          "/programme/" +
+          (item.key === "campus"
+            ? "hero-campus"
+            : item.key === "workshop"
+              ? "workshop-lux"
+              : item.key === "studio"
+                ? "studio-lux"
+                : item.key) +
+          ".webp"
+        }
         alt=""
         loading="lazy"
         width="768"

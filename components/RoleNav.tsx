@@ -10,7 +10,7 @@ import {
   LogOut,
 } from "lucide-react";
 function Links() {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
   const path = usePathname();
   const staff = session?.user.role === "staff";
   const links = [
@@ -41,7 +41,7 @@ function Links() {
           {label}
         </Link>
       ))}
-      {status === "unauthenticated" && (
+      {!session && (
         <Link
           className="nav-auth"
           href="/login"

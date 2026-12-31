@@ -333,7 +333,20 @@ export function EventManager() {
                       checked={imageKey === s.key}
                       onChange={() => setImageKey(s.key)}
                     />
-                    <img src={"/programme/" + s.key + ".webp"} alt="" />
+                    <img
+                      src={
+                        "/programme/" +
+                        (s.key === "campus"
+                          ? "hero-campus"
+                          : s.key === "workshop"
+                            ? "workshop-lux"
+                            : s.key === "studio"
+                              ? "studio-lux"
+                              : s.key) +
+                        ".webp"
+                      }
+                      alt=""
+                    />
                     <span>{s.label}</span>
                   </label>
                 ))}

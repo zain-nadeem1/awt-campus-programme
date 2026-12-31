@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import "./programme.css";
 import "./workspace.css";
+import "./luxury.css";
 import { RoleNav } from "@/components/RoleNav";
 import { Aperture, Activity } from "lucide-react";
 export const metadata: Metadata = {
