@@ -1,17 +1,10 @@
-import { apiUrl } from "@/lib/api";
+import { apiReachable } from "@/lib/health";
 import { logged } from "@/lib/log";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 export function GET(req: Request) {
   return logged(req, async (id) => {
-    let up = false;
-    try {
-      const r = await fetch(apiUrl("/api/health"), {
-        headers: { "x-correlation-id": id },
-        cache: "no-store",
-        signal: AbortSignal.timeout(4000),
-      });
-      up = r.ok && (await r.json()).status === "ok";
-    } catch {}
+    const up = await apiReachable(id);
     return Response.json(
       {
         status: up ? "healthy" : "degraded",

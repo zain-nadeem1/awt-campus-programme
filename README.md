@@ -61,11 +61,11 @@ The v1 routes now provide public search and pagination, username login, validati
 | GET | /api/v1/bookings | Staff |
 | PATCH | /api/v1/bookings/:id/status | Staff; status |
 
-NextAuth stores the API token in its encrypted session cookie. The proxy reads it server-side and checks the role. The Express routes independently enforce permissions. The Next.js health endpoint probes the Express API with a timeout and returns 503 if unavailable. Use `curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" http://localhost:3000/api/health` to correlate the front and back end logs.
+NextAuth stores the API token in its encrypted session cookie. The proxy reads it server-side and checks the role. The Express routes independently enforce permissions. The Next.js health endpoint retries transient gateway/network failures within a 45-second total budget and returns 503 if the API remains unavailable. The Vercel function permits 60 seconds; sign-in allows two readiness probes with a 50-second client timeout each, then shows a retry message. This handles ordinary free Render wake-up delays but does not hide a genuine backend outage. Use `curl.exe -i -H "x-correlation-id: exam-FA23-BCS-111" http://localhost:3000/api/health` to correlate the front and back end logs.
 
 ## Tests
 
-Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. Two browser tests cover login, reservation persistence after reload, conflict feedback and rollback, staff event creation/editing/deletion, saved cover selection, inline validation, status filters, mobile overflow, student history, and student access restrictions. Together with the two component tests, all four tests pass.
+Run `npm run build`, `npx playwright install chromium`, then `npm test`. To use installed Microsoft Edge on Windows, set `$env:PLAYWRIGHT_CHANNEL='msedge'`. The browser test starts its own API and production frontend on ports 4100 and 3100. Component tests exercise form validation and availability. Two browser tests cover login, reservation persistence after reload, conflict feedback and rollback, staff event creation/editing/deletion, saved cover selection, inline validation, status filters, mobile overflow, student history, and student access restrictions. Four health-probe regression tests cover wake-up recovery, bounded outage handling, unhealthy storage and transient network failures. Together with the two component tests and two browser tests, the suite contains eight tests.
 
 ## Deployment
 

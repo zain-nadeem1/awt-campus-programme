@@ -14,11 +14,11 @@ export function Login({ destination }: { destination: string }) {
     try {
       setProgress("Connecting to the campus service…");
       let ready = false;
-      for (let attempt = 0; attempt < 10; attempt++) {
+      for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const health = await fetch("/api/health", {
             cache: "no-store",
-            signal: AbortSignal.timeout(6000),
+            signal: AbortSignal.timeout(50000),
           });
           if (health.ok) {
             ready = true;
@@ -26,7 +26,9 @@ export function Login({ destination }: { destination: string }) {
           }
         } catch {}
         setProgress("The campus service may be waking up. Connecting again…");
-        await new Promise((resolve) => setTimeout(resolve, 3000));
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 3000));
+        }
       }
       if (!ready) {
         setError(
